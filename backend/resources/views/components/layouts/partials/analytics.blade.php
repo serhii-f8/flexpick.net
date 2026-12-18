@@ -1,6 +1,4 @@
-@if ( !config('cookie-consent.enabled') ||
-      (config('cookie-consent.enabled') && \Illuminate\Support\Facades\Cookie::get(config('cookie-consent.cookie_name')) !== null)
-)
+@if (app(\App\Services\AnalyticsService::class)->consentAllowsTracking(request()))
     @if (!empty(config('app.google_tracking_id')))
         <script async src="https://www.googletagmanager.com/gtag/js?id={{config('app.google_tracking_id')}}"></script>
         <script>
