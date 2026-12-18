@@ -1,13 +1,8 @@
 ---
-import { GoogleAnalytics } from '@astrolib/analytics';
-import { ANALYTICS } from 'flexpick:config';
+// The Google tag is not configured here. Laravel serves /analytics.js from the
+// admin setting (General Settings → Analytics & Cookies → Google Tracking ID)
+// and applies the same cookie-consent rule as the app pages; see
+// backend/app/Http/Controllers/AnalyticsScriptController.php.
 ---
 
-{
-  ANALYTICS?.vendors?.googleAnalytics?.id ? (
-    <GoogleAnalytics
-      id={String(ANALYTICS.vendors.googleAnalytics.id)}
-      partytown={ANALYTICS?.vendors?.googleAnalytics?.partytown}
-    />
-  ) : null
-}
+<script is:inline defer src="/analytics.js"></script>

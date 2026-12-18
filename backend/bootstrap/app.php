@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AnalyticsScriptController;
 use App\Http\Controllers\HealthReadinessController;
 use App\Http\Controllers\HealthResultsController;
 use App\Http\Middleware\BlockedUser;
@@ -28,6 +29,13 @@ return Application::configure(basePath: dirname(__DIR__))
 
             Route::get('/health', HealthResultsController::class)
                 ->name('health.results');
+
+            // Outside the web group on purpose: the static landing page loads
+            // this on every view, and it must not start a session or set
+            // cookies. The consent cookie is unencrypted, so no
+            // EncryptCookies is needed to read it.
+            Route::get('/analytics.js', AnalyticsScriptController::class)
+                ->name('analytics.script');
         },
     )
     ->withMiddleware(function (Middleware $middleware) {
